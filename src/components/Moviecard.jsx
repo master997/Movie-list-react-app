@@ -8,7 +8,7 @@ function Moviecard({ movie }) {
         <img src={movie.url} alt={movie.title} />
         <div className="movie-overlay">
           <button classame="favorite-btn" onClick={onFavoriteClick}>
-            ❤️
+            ♡
           </button>
         </div>
       </div>
