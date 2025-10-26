@@ -1,6 +1,23 @@
 import "../css/Favourites.css";
+import { useMovieContext } from "../contexts/MovieContext";
+import Moviecard from "../components/Moviecard";
 
 function Favourites() {
+  const { favourites } = useMovieContext();
+
+  if (favourites) {
+    return (
+      <div className="favourites">
+        <h2>Your Favourites</h2>
+        <div className="movies-grid">
+          {favourites.map((movie) => (
+            <Moviecard movie={movie} key={movie.id} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="favourites-empty">
       <h2>No favourites yet</h2>
