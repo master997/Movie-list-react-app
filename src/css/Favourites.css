@@ -1,18 +1,23 @@
-.favorites {
+.favourites {
   padding: 2rem;
   width: 100%;
   box-sizing: border-box;
 }
 
-.favorites h2 {
+.favourites h2 {
   margin-bottom: 2rem;
   text-align: center;
-  font-size: 2.5rem;
-  color: #ffffff;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-favorite) 0%, #ff6b6b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.favorites-empty {
+.favourites-empty {
   text-align: center;
   padding: 4rem 2rem;
   background-color: rgba(255, 255, 255, 0.05);
@@ -21,13 +26,13 @@
   max-width: 600px;
 }
 
-.favorites-empty h2 {
+.favourites-empty h2 {
   margin-bottom: 1rem;
   font-size: 2rem;
   color: #e50914;
 }
 
-.favorites-empty p {
+.favourites-empty p {
   color: #999;
   font-size: 1.2rem;
   line-height: 1.6;

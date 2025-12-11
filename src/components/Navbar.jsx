@@ -4,7 +4,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <Link to="/">Movie App</Link>
+        <Link to="/">My Movie Companion</Link>
       </div>
       <div className="navbar-links">
         <Link to="/" className="navbar-link">
@@ -12,6 +12,9 @@ function Navbar() {
         </Link>
         <Link to="/favourites" className="navbar-link">
           Favourites
+        </Link>
+        <Link to="/watchlist" className="navbar-link">
+          Watchlist
         </Link>
       </div>
     </nav>

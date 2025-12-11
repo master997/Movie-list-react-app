@@ -1,0 +1,55 @@
+.watchlist {
+  padding: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.watchlist h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-secondary) 0%, #6ee7e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.watchlist-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.watchlist-empty h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #4ecdc4;
+}
+
+.watchlist-empty p {
+  color: #999;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Animation for new watchlist items being added */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.movies-grid > * {
+  animation: fadeIn 0.3s ease-out forwards;
+}
