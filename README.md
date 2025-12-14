@@ -1,112 +1,218 @@
 # React Movie Explorer
 
-React Movie Explorer is a lightweight single-page application for discovering popular movies, searching The Movie Database (TMDB) catalog, and curating a personal list of favourites stored in the browser. The app is built with Vite and React Router and keeps client-side state in a dedicated React context so the UI stays responsive without a backend.
+A modern, responsive movie discovery application built with React and Vite. Browse popular movies, search The Movie Database (TMDB), save favorites and watchlist items, and explore detailed movie information—all with a beautiful, dark-themed UI.
 
 ## Features
 
-- Browse trending titles fetched from the TMDB `movie/popular` endpoint on load
-- Search for movies by title with debounced form submission and error handling
-- Save and remove favourites with one click; the list persists in `localStorage`
-- Navigate between `Home` and `Favourites` views via a shared navigation bar
-- Reusable movie card component that encapsulates poster, metadata, and favourite state
+- 🎬 **Browse Popular Movies** - Discover trending movies from TMDB's popular endpoint
+- 🔍 **Search Movies** - Search for movies by title with real-time results
+- ❤️ **Favorites** - Save your favorite movies and access them anytime
+- 📋 **Watchlist** - Keep track of movies you want to watch later
+- 🎯 **Movie Details** - View comprehensive movie information including:
+  - Movie overview, ratings, and release date
+  - Cast and crew information
+  - Director details
+  - Genre tags
+- 💾 **Local Storage** - All favorites and watchlist items persist in browser storage
+- 🎨 **Modern UI** - Beautiful dark theme with smooth animations and responsive design
 
 ## Tech Stack
 
-- React 19 with functional components and hooks
-- React Router 7 for client-side routing
-- Vite (Rolldown build) for dev server and production builds
-- Vanilla CSS modules co-located under `src/css`
-- TMDB REST API for movie data
+- **React 19** - Latest React with functional components and hooks
+- **React Router 7** - Client-side routing for navigation
+- **Vite (Rolldown)** - Fast build tool and dev server
+- **TMDB API** - Movie database and metadata
+- **Vanilla CSS** - Custom styling with CSS modules
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+ and npm
-- A TMDB API key (https://www.themoviedb.org/settings/api)
+- A TMDB API key ([Get one here](https://www.themoviedb.org/settings/api))
 
-### 1. Clone and install dependencies
+### Installation
+
+1. **Clone the repository and navigate to the frontend directory**
+
+```bash
+cd frontend
+```
+
+2. **Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 2. Configure environment variables
+3. **Set up environment variables**
 
-Create a `.env` file in the `frontend` directory using `env.example` as a reference:
+Create a `.env` file in the `frontend` directory:
 
 ```bash
 cp env.example .env
 ```
 
-Set `VITE_TMDB_API_KEY` to your TMDB API key. Without it the app throws an error at startup in `src/services/api.js`.
+Edit `.env` and add your TMDB API key:
 
-### 3. Run the development server
+```env
+VITE_TMDB_API_KEY=your_tmdb_api_key_here
+```
+
+**Important:** Without the API key, the app will display an error message and won't be able to load movies.
+
+4. **Start the development server**
 
 ```bash
 npm run dev
 ```
 
-This starts Vite on `http://localhost:5173/` with hot module replacement.
+The app will be available at `http://localhost:5173/` with hot module replacement enabled.
 
-### 4. Production build & preview
+## Available Scripts
 
-- `npm run build` – compile an optimized production bundle
-- `npm run preview` – serve the production build locally for smoke testing
-
-### 5. Linting
-
-```bash
-npm run lint
-```
-
-Runs ESLint with the React hooks and refresh plugins.
+- `npm run dev` - Start the development server
+- `npm run build` - Build the production bundle
+- `npm run preview` - Preview the production build locally
+- `npm run lint` - Run ESLint to check code quality
 
 ## Project Structure
 
-- `src/App.jsx` – top-level router and layout wrapper
-- `src/pages/home.jsx` – popular feed, search form, and results grid
-- `src/pages/favourites.jsx` – renders movies saved to favourites via context
-- `src/components/Moviecard.jsx` – reusable movie tile with favourite toggle
-- `src/components/Navbar.jsx` – global navigation between routes
-- `src/contexts/MovieContext.jsx` – centralised favourites state stored in `localStorage`
-- `src/services/api.js` – TMDB API helper functions with response validation
-- `src/css/` – styling for individual views and components
+```
+frontend/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── Moviecard.jsx    # Movie card with favorites/watchlist actions
+│   │   └── Navbar.jsx       # Navigation bar component
+│   ├── contexts/            # React context providers
+│   │   └── MovieContext.jsx # Global state for favorites and watchlist
+│   ├── pages/               # Page components
+│   │   ├── home.jsx         # Home page with popular movies and search
+│   │   ├── favourites.jsx  # Favorites page
+│   │   ├── watchlist.jsx    # Watchlist page
+│   │   └── MovieDetail.jsx  # Movie detail page
+│   ├── services/            # API integrations
+│   │   └── api.js           # TMDB API helper functions
+│   ├── css/                 # Stylesheets
+│   │   ├── App.css
+│   │   ├── Home.css
+│   │   ├── MovieCard.css
+│   │   ├── MovieDetail.css
+│   │   ├── Navbar.css
+│   │   ├── Favourites.css
+│   │   └── Watchlist.css
+│   ├── App.jsx              # Main app component with routing
+│   └── main.jsx             # Entry point
+├── public/                  # Static assets
+├── vercel.json              # Vercel deployment configuration
+└── package.json             # Dependencies and scripts
+```
 
-The project follows the SaaS frontend structure guidelines: reusable components under `src/components`, feature views in `src/pages`, shared state in `src/contexts`, and API integrations in `src/services`.
+## Routes
 
-## Data Flow & State Management
+- `/` - Home page (popular movies and search)
+- `/favourites` - Your saved favorite movies
+- `/watchlist` - Movies you want to watch
+- `/movie/:id` - Detailed movie information page
 
-- `MovieContext` exposes `favourites`, `addToFavourites`, `removeFromFavourites`, and `isFavourite`. Movies are persisted to `localStorage` so a user’s list survives reloads.
-- `Home` fetches data through `getPopularMovies` on mount and swaps to `searchMovies` on form submission, surfacing loading and error states to the UI.
-- `Moviecard` delegates favourite actions to the context, ensuring consistent behaviour across pages.
+## State Management
 
-## API Usage
+The app uses React Context API for state management:
 
-All requests target the TMDB REST API:
+- **MovieContext** provides:
+  - `favourites` - Array of favorite movies
+  - `watchlist` - Array of watchlist movies
+  - `addToFavourites(movie)` - Add movie to favorites
+  - `removeFromFavourites(movieId)` - Remove movie from favorites
+  - `isFavourite(movieId)` - Check if movie is favorited
+  - `addToWatchlist(movie)` - Add movie to watchlist
+  - `removeFromWatchlist(movieId)` - Remove movie from watchlist
+  - `isInWatchlist(movieId)` - Check if movie is in watchlist
 
-- `GET /movie/popular` for the landing grid
-- `GET /search/movie` for keyword search
+All state is persisted to `localStorage` automatically, so your favorites and watchlist survive page refreshes.
 
-Requests include the `VITE_TMDB_API_KEY` and rely on the TMDB image CDN for poster assets (`https://image.tmdb.org/t/p/w500`).
+## API Integration
 
-## Performance & Accessibility Notes
+The app uses the TMDB (The Movie Database) API. All API functions are centralized in `src/services/api.js`:
 
-- Network calls are wrapped in `try/catch` with inline loading/error feedback to keep UX smooth.
-- The favourites list uses memoized context state so only relevant cards re-render when favourites change.
-- Consider future enhancements such as code-splitting per route, lazy loading posters, and skeleton placeholders for improved perceived performance.
+- `getPopularMovies()` - Fetch popular movies
+- `searchMovies(query)` - Search movies by title
+- `getMovieDetails(movieId)` - Get detailed movie information
+- `getMovieCredits(movieId)` - Get cast and crew information
 
-## Testing
+All API functions include error handling and API key validation.
 
-Automated tests are not yet configured. To add coverage, follow the SaaS testing guidelines: focus on integration tests for the search and favourites flows using React Testing Library, and unit test helpers in `src/services`.
+## Deployment to Vercel
 
-## Future Improvements
+### Important: Environment Variables
 
-- Add pagination or infinite scroll for larger result sets
-- Support filtering by genre or rating
-- Introduce user authentication and sync favourites to a backend
-- Expand accessibility with keyboard shortcuts and ARIA labels
+Before deploying to Vercel, you **must** add your TMDB API key as an environment variable:
+
+1. Go to your Vercel project dashboard
+2. Navigate to **Settings** → **Environment Variables**
+3. Add a new variable:
+   - **Key:** `VITE_TMDB_API_KEY`
+   - **Value:** Your TMDB API key
+   - **Environments:** Select Production, Preview, and Development
+4. Save and redeploy your application
+
+Without this environment variable, the app will display "can't load movies" errors.
+
+### Deployment Steps
+
+1. **Push your code to GitHub** (or your preferred Git provider)
+
+2. **Import project in Vercel**
+
+   - Go to [vercel.com](https://vercel.com)
+   - Click "New Project"
+   - Import your repository
+   - Set the root directory to `frontend` if needed
+
+3. **Configure environment variables** (see above)
+
+4. **Deploy**
+   - Vercel will automatically detect Vite and configure the build
+   - The `vercel.json` file handles SPA routing configuration
+
+The `vercel.json` file includes rewrite rules to ensure all routes work correctly with client-side routing.
+
+## Error Handling
+
+The app includes comprehensive error handling:
+
+- API key validation with helpful error messages
+- Network error handling with user-friendly messages
+- Loading states for better UX
+- Empty states for favorites and watchlist pages
+
+## Performance Considerations
+
+- Efficient re-renders with React Context
+- Optimized API calls with proper error handling
+- Local storage for persistence without backend
+- Responsive design for all screen sizes
+
+## Future Enhancements
+
+Potential improvements for future versions:
+
+- Pagination or infinite scroll for movie lists
+- Genre filtering and advanced search options
+- User authentication and cloud sync for favorites/watchlist
+- Movie recommendations based on favorites
+- Trailer integration
+- Reviews and ratings
+- Social features (share favorites)
+
+## Contributing
+
+This is a personal project, but suggestions and improvements are welcome!
+
+## License
+
+This project is open source and available for personal use.
 
 ---
 
-Need guidance for deploying this app or integrating additional services? Let us know!
+**Note:** This app requires a valid TMDB API key to function. Make sure to add it to your `.env` file for local development and to your Vercel environment variables for production deployment.
